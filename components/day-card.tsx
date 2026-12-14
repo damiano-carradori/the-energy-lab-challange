@@ -81,7 +81,7 @@ export function DayCard({ state, timeZone }: DayCardProps) {
   return (
     <Link
       href={`/day/${day.index}`}
-      className="group/day block rounded-4xl outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+      className="group/day block rounded-4xl outline-none focus-visible:ring-3 focus-visible:ring-foreground"
     >
       <Card
         className={cn(

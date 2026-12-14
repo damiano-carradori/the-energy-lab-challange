@@ -19,7 +19,7 @@ Everything the site shows lives in one typed file, `lib/challenge/content.ts`:
 - `startsAt`: when day 1 unlocks, as an ISO 8601 timestamp with an offset, e.g. `"2026-12-14T06:00:00+01:00"`.
 - `timeZone`: the IANA time zone used to display unlock dates, e.g. `"Europe/Rome"`.
 - `days`: one entry per day, in order, with `index` running 1, 2, 3, ... Each day has a title, description, category badge, duration, `videoUrl`, and an article (`title` plus a list of paragraphs).
-- `videoUrl`: a YouTube (`youtube.com/watch?v=…`, `youtu.be/…`) or Vimeo (`vimeo.com/123`, `vimeo.com/123/hash`) page URL. Anything else shows "This video is not available yet."
+- `videoUrl`: a YouTube (`youtube.com/watch?v=…`, `youtu.be/…`, `youtube.com/embed/…`, `youtube.com/live/…`) or Vimeo (`vimeo.com/123`, `vimeo.com/123/hash`) page URL. Anything else shows "This video is not available yet."
 - `thumbnail` (optional): a path to an image under `public/`, e.g. put the file at `public/days/day-1.jpg` and set `thumbnail: "/days/day-1.jpg"`. Without one, the card shows a gradient placeholder.
 - `brand`, `title`, `description` and `footer`: the header wordmark, page title, meta description and footer text and links.
 

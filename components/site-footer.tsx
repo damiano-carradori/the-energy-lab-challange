@@ -1,7 +1,7 @@
 import { challenge } from "@/lib/challenge/content"
 
 const linkClassName =
-  "inline-flex min-h-11 items-center rounded-md px-2 underline-offset-4 outline-none hover:text-foreground hover:underline focus-visible:ring-3 focus-visible:ring-ring/30"
+  "inline-flex min-h-11 items-center rounded-md px-2 underline-offset-4 outline-none hover:text-foreground hover:underline focus-visible:ring-3 focus-visible:ring-foreground"
 
 export function SiteFooter() {
   const { copyright, company, privacyUrl, cookieUrl } = challenge.footer

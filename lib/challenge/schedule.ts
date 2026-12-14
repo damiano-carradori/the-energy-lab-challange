@@ -21,7 +21,7 @@ export function isUnlocked(
 export function getDayStates(challenge: Challenge, now: Date): DayState[] {
   return challenge.days.map((day) => {
     const unlockAt = getUnlockAt(challenge, day.index)
-    return { day, unlockAt, unlocked: now.getTime() >= unlockAt.getTime() }
+    return { day, unlockAt, unlocked: isUnlocked(challenge, day.index, now) }
   })
 }
 

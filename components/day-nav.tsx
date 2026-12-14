@@ -12,7 +12,7 @@ type DayNavProps = {
 }
 
 const pillClassName =
-  "inline-flex size-9 shrink-0 items-center justify-center rounded-full text-sm font-semibold tabular-nums outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+  "inline-flex size-9 shrink-0 items-center justify-center rounded-full text-sm font-semibold tabular-nums outline-none focus-visible:ring-3 focus-visible:ring-foreground"
 
 const linkPillClassName = cn(
   pillClassName,

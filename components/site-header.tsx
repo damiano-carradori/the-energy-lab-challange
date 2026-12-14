@@ -11,7 +11,7 @@ export function SiteHeader() {
         <Link
           href="/"
           aria-label={`${challenge.brand} home`}
-          className="truncate rounded-md font-heading text-lg font-semibold outline-none focus-visible:ring-3 focus-visible:ring-ring/30"
+          className="truncate rounded-md font-heading text-lg font-semibold outline-none focus-visible:ring-3 focus-visible:ring-foreground"
         >
           {challenge.brand}
         </Link>
