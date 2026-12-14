@@ -1,17 +1,32 @@
-import { Geist, Geist_Mono, Nunito_Sans, Merriweather } from "next/font/google"
+import type { Metadata } from "next"
+import { Geist_Mono, Nunito_Sans, Merriweather } from "next/font/google"
 
 import "./globals.css"
+import { SiteFooter } from "@/components/site-footer"
+import { SiteHeader } from "@/components/site-header"
 import { ThemeProvider } from "@/components/theme-provider"
-import { cn } from "@/lib/utils";
+import { challenge } from "@/lib/challenge/content"
+import { cn } from "@/lib/utils"
 
-const merriweatherHeading = Merriweather({subsets:['latin'],variable:'--font-heading'});
+const merriweatherHeading = Merriweather({
+  subsets: ["latin"],
+  variable: "--font-heading",
+})
 
-const nunitoSans = Nunito_Sans({subsets:['latin'],variable:'--font-sans'})
+const nunitoSans = Nunito_Sans({ subsets: ["latin"], variable: "--font-sans" })
 
 const fontMono = Geist_Mono({
   subsets: ["latin"],
   variable: "--font-mono",
 })
+
+export const metadata: Metadata = {
+  title: {
+    default: challenge.title,
+    template: `%s | ${challenge.title}`,
+  },
+  description: challenge.description,
+}
 
 export default function RootLayout({
   children,
@@ -22,10 +37,24 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={cn("antialiased", fontMono.variable, "font-sans", nunitoSans.variable, merriweatherHeading.variable)}
+      className={cn(
+        "scroll-pt-[70px] antialiased has-data-[slot=guest-bar]:scroll-pb-24",
+        fontMono.variable,
+        "font-sans",
+        nunitoSans.variable,
+        merriweatherHeading.variable
+      )}
     >
       <body>
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          {/* The guest bar is fixed to the bottom on inner routes; pad the
+              page end so the footer can scroll clear of it. */}
+          <div className="flex min-h-svh flex-col has-data-[slot=guest-bar]:pb-24">
+            <SiteHeader />
+            <main className="flex-1 pt-[70px]">{children}</main>
+            <SiteFooter />
+          </div>
+        </ThemeProvider>
       </body>
     </html>
   )
