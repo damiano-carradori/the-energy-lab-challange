@@ -33,7 +33,10 @@ export const auth = betterAuth({
   },
   session: {
     expiresIn: 60 * 60 * 24 * 30, // 30 days: covers the whole challenge
-    updateAge: 60 * 60 * 24, // refreshed daily
+    // The stored session is extended once a day. The cookie is not: the
+    // session is only read while rendering, where cookies cannot be set, so a
+    // sign-in lasts 30 days from the moment it happened.
+    updateAge: 60 * 60 * 24,
   },
   rateLimit: {
     // In-memory counters do nothing on serverless, where requests may hit

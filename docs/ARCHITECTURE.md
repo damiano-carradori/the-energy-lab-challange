@@ -72,7 +72,7 @@ stateDiagram-v2
 2. **Code.** `authClient.signIn.emailOtp({ email, otp })` checks the code. A first sign-in creates the user. The session cookie is set and the returned user tells the dialog whether consent was already given.
 3. **Profile.** New accounts give a name, tick the required privacy consent and optionally the marketing opt-in. The dialog checks the answers with `parseSignUpProfile`, then calls the `completeSignUp` server action, which checks them again ([0003](decisions/0003-store-consent-on-the-user-row.md)).
 
-Codes are valid for 5 minutes and allow 3 attempts. Sessions last 30 days and are refreshed once a day.
+Codes are valid for 5 minutes and allow 3 attempts. A sign-in lasts 30 days from the moment it happened: the stored session is extended once a day, but the cookie is not re-issued (see [SECURITY.md](SECURITY.md)).
 
 ## Data model
 
@@ -101,12 +101,13 @@ The app connects through Neon's pooled connection string; `drizzle-kit` uses the
 - The schedule is the only thing that locks a lesson. A locked day's video URL and article never leave the server, for any viewer.
 - No page shows a viewer less content for not having an account.
 - `getViewer()` is the only source of the viewer on the server; no client component reads the session.
+- When the session cannot be read (the database is unreachable), `getViewer()` logs the error and returns `guest`, so the lesson pages keep working. A signed-in visitor sees the guest header until the database is back.
 - The consent columns are written only by `completeSignUp`, and a first consent is never overwritten.
 - `components/account-benefits.tsx` is the only place the account comparison is worded.
 
 ## Not built yet
 
-The account comparison lists saved progress, a personal journal, a completion certificate and email reminders. None of them exists yet: an account currently changes the header, the guest bar and the journal page only. Each has a proposal in `docs/proposals/`, as does Google sign-in and a "How it works" page.
+The account comparison lists saved progress, a personal journal, a completion certificate and email reminders. None of them exists yet: an account currently changes the header, the guest bar and the journal page only. Each is planned as separate work, as are Google sign-in and a "How it works" page.
 
 ## Open items
 

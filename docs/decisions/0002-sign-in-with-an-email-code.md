@@ -11,7 +11,7 @@ Visitors need a way to create an account and sign in that fits a short, free cha
 
 [Better Auth](https://better-auth.com) with its `emailOTP` plugin: the visitor enters an email, receives a 6-digit code and types it in. The first sign-in creates the account. The whole flow runs in one dialog ([components/sign-in/](../../components/sign-in/)) that every login button opens; there is no `/login` page. A new account then gives its name and consent in the same dialog, after the code, so asking for them never reveals whether an address is registered.
 
-Google sign-in is deferred to its own proposal.
+Google sign-in is deferred to later work.
 
 ## Consequences
 
