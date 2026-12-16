@@ -16,7 +16,12 @@ const toggleClassName =
   focusClassName +
   " text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground aria-expanded:bg-transparent aria-expanded:text-primary-foreground dark:hover:bg-primary-foreground/10"
 
-export function GuestBar() {
+type GuestBarProps = {
+  // "onboarding": signed in, but the name and consent step is not done.
+  mode: "guest" | "onboarding"
+}
+
+export function GuestBar({ mode }: GuestBarProps) {
   const [expanded, setExpanded] = useState(true)
   const toggleRef = useRef<HTMLButtonElement>(null)
   const hasToggled = useRef(false)
@@ -63,11 +68,23 @@ export function GuestBar() {
     >
       <div className="mx-auto flex max-w-3xl items-center gap-3 px-4 py-3">
         <p className="min-w-0 flex-1 font-heading text-sm font-semibold sm:text-base">
-          Sign up to save your progress
+          {mode === "onboarding"
+            ? "Finish signing up to save your progress"
+            : "Sign up to save your progress"}
         </p>
-        <SignInButton variant="secondary" className={focusClassName}>
-          Log in
-        </SignInButton>
+        {mode === "onboarding" ? (
+          <SignInButton
+            step="profile"
+            variant="secondary"
+            className={focusClassName}
+          >
+            Finish sign-up
+          </SignInButton>
+        ) : (
+          <SignInButton variant="secondary" className={focusClassName}>
+            Log in
+          </SignInButton>
+        )}
         <Button
           ref={toggleRef}
           type="button"

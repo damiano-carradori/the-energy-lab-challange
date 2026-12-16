@@ -3,5 +3,6 @@ import { getViewer } from "@/lib/auth/viewer"
 
 export async function GuestBarGate() {
   const viewer = await getViewer()
-  return viewer.status === "guest" ? <GuestBar /> : null
+  if (viewer.status === "member") return null
+  return <GuestBar mode={viewer.status} />
 }

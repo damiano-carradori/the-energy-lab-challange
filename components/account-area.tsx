@@ -9,6 +9,10 @@ export async function AccountArea() {
     return <SignInButton>Log in or sign up</SignInButton>
   }
 
+  if (viewer.status === "onboarding") {
+    return <SignInButton step="profile">Finish sign-up</SignInButton>
+  }
+
   const { name, email } = viewer.user
   return <AccountMenu user={{ name, email }} />
 }

@@ -28,15 +28,19 @@ export function SignInProvider({ children }: { children: React.ReactNode }) {
   // The element that opened the dialog, to give focus back to on close.
   const openerRef = useRef<HTMLElement | null>(null)
 
-  // The profile step arrives with the name and consent step; until then
-  // every entry point, whatever step it asks for, starts at the email step.
-  const open: SignInContextValue["open"] = useCallback(() => {
-    const active = document.activeElement
-    openerRef.current =
-      active instanceof HTMLElement && active !== document.body ? active : null
-    setStep("email")
-    setIsOpen(true)
-  }, [])
+  // "profile" is for a signed-in account that has not finished signing up.
+  const open: SignInContextValue["open"] = useCallback(
+    (entryStep = "email") => {
+      const active = document.activeElement
+      openerRef.current =
+        active instanceof HTMLElement && active !== document.body
+          ? active
+          : null
+      setStep(entryStep)
+      setIsOpen(true)
+    },
+    []
+  )
 
   const value = useMemo(() => ({ open }), [open])
 
