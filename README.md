@@ -51,14 +51,14 @@ The "with an account / without an account" comparison on the journal page lives 
 
 Copy `.env.example` to `.env.local` and fill it in. `.env.local` is not committed.
 
-| Variable                | Used for                                                                                 | Needed                         |
-| ----------------------- | ---------------------------------------------------------------------------------------- | ------------------------------ |
-| `DATABASE_URL`          | Neon pooled connection string, used by the app                                           | always                         |
-| `DATABASE_URL_UNPOOLED` | Neon direct connection string, used by `drizzle-kit`; when empty, `DATABASE_URL` is used | optional                       |
-| `BETTER_AUTH_SECRET`    | signs sessions and keys the stored sign-in codes; at least 32 characters                 | always                         |
-| `BETTER_AUTH_URL`       | the site's origin, e.g. `http://localhost:3000` locally                                  | always                         |
-| `RESEND_API_KEY`        | sends the sign-in code by email through [Resend](https://resend.com)                     | production; optional elsewhere |
-| `EMAIL_FROM`            | the sender, e.g. `The Energy Lab <login@example.com>`                                    | when `RESEND_API_KEY` is set   |
+| Variable                | Used for                                                                              | Needed                              |
+| ----------------------- | ------------------------------------------------------------------------------------- | ----------------------------------- |
+| `DATABASE_URL`          | Neon pooled connection string, used by the app                                        | always                              |
+| `DATABASE_URL_UNPOOLED` | Neon direct connection string, used by migrations; when empty, `DATABASE_URL` is used | optional; recommended in production |
+| `BETTER_AUTH_SECRET`    | signs sessions and keys the stored sign-in codes; at least 32 characters              | always                              |
+| `BETTER_AUTH_URL`       | the site's origin, e.g. `http://localhost:3000` locally                               | always                              |
+| `RESEND_API_KEY`        | sends the sign-in code by email through [Resend](https://resend.com)                  | production; optional elsewhere      |
+| `EMAIL_FROM`            | the sender, e.g. `The Energy Lab <login@example.com>`                                 | when `RESEND_API_KEY` is set        |
 
 Generate a secret with:
 
@@ -107,7 +107,9 @@ To change the schema:
    pnpm db:migrate
    ```
 
-Nothing runs migrations on deploy. Run `pnpm db:migrate` against the production database by hand before deploying a change that needs it.
+On Vercel, a production deploy applies pending migrations itself: `vercel.json` runs `pnpm db:migrate:deploy` before `next build`. That script skips every build that is not a production deployment, so preview deployments and local builds never touch the production database. If a migration fails, the build fails and the current deployment keeps serving.
+
+The migration runs while the previous deployment is still live, and it stays applied if the build fails later. So every migration must work with the code that is already deployed: add columns and tables in one deploy, and remove or rename them only in a later one, once no deployed code uses them. Set `DATABASE_URL_UNPOOLED` in production too: with it, two production builds that run at the same time apply the migrations one after the other.
 
 ## Consent
 

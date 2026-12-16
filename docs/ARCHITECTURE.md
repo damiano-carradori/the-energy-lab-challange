@@ -94,7 +94,7 @@ Consent columns on `user`, declared as Better Auth additional fields with `input
 | `privacy_consent_version` | `PRIVACY_CONSENT_VERSION` from [consent.ts](../lib/auth/consent.ts) at that moment             |
 | `marketing_consent_at`    | when the marketing opt-in was ticked; `null` means no opt-in                                   |
 
-The app connects through Neon's pooled connection string; `drizzle-kit` uses the direct one when `DATABASE_URL_UNPOOLED` is set ([0004](decisions/0004-neon-postgres-through-drizzle-and-pg.md)). The `pg` pool connects lazily, so importing the database module during `next build` opens no connection.
+The app connects through Neon's pooled connection string; migrations use the direct one when `DATABASE_URL_UNPOOLED` is set ([0004](decisions/0004-neon-postgres-through-drizzle-and-pg.md)). A production build on Vercel applies pending migrations before `next build` ([0010](decisions/0010-run-migrations-in-the-production-build.md)). The `pg` pool connects lazily, so importing the database module during `next build` opens no connection.
 
 ## Invariants
 
@@ -116,6 +116,6 @@ Each is described where it belongs; this list only collects them.
 - **The comparison promises features that do not exist** (above). Going live before they are built means the journal page advertises things a member cannot use yet.
 - **Resend sending domain.** Until one is verified, codes reach only the Resend account owner's address ([README](../README.md#environment)).
 - **Privacy policy URL.** The required consent links to a `#` placeholder ([README](../README.md#consent)).
-- **Production migrations** are run by hand before a deploy ([README](../README.md#database)).
+- **Migrations must be backward compatible.** A production build applies them while the previous deployment is still serving ([README](../README.md#database)).
 - **Vercel preview deployments** are not expected to sign in, because `BETTER_AUTH_URL` is one fixed origin ([SECURITY.md](SECURITY.md#authentication)).
 - **No CAPTCHA** on the send-code endpoint, and the other accepted gaps in [SECURITY.md](SECURITY.md#known-limitations).
