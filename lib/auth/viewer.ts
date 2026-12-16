@@ -24,15 +24,30 @@ export const getViewer: () => Promise<Viewer> = cache(async () => {
   }
 })
 
-// The code (or name) of the innermost cause. The error itself is not logged:
-// it carries the failed query and, with it, the session token.
+// A short label for a failed session read: the innermost code in the cause
+// chain (a Postgres SQLSTATE such as `42P01`, or a Node code such as
+// `ECONNREFUSED`), else `timeout` for pg's timeout errors, which have no code,
+// else the innermost error name. The error itself is not logged: it carries
+// the failed query and, with it, the session token. Codes and names come from
+// outside this app, so only ones shaped like a code or a class name are
+// printed.
 function errorCode(error: unknown): string {
-  let code = "unknown error"
-  let current = error
-  for (let depth = 0; depth < 5 && current instanceof Error; depth++) {
-    const { code: ownCode } = current as { code?: unknown }
-    code = typeof ownCode === "string" ? ownCode : current.name
-    current = current.cause
+  let code: string | undefined
+  let name: string | undefined
+  let timedOut = false
+  try {
+    let current = error
+    for (let depth = 0; depth < 5 && current instanceof Error; depth++) {
+      const { code: ownCode } = current as { code?: unknown }
+      if (typeof ownCode === "string" && /^[A-Z0-9_]{1,32}$/.test(ownCode)) {
+        code = ownCode
+      }
+      if (/timeout/i.test(current.message)) timedOut = true
+      name = /^[A-Za-z]{1,40}$/.test(current.name) ? current.name : undefined
+      current = current.cause
+    }
+  } catch {
+    // Reading the error failed; fall through with what was read so far.
   }
-  return code
+  return code ?? (timedOut ? "timeout" : (name ?? "unknown error"))
 }
