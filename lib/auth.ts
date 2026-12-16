@@ -33,9 +33,11 @@ export const auth = betterAuth({
   },
   session: {
     expiresIn: 60 * 60 * 24 * 30, // 30 days: covers the whole challenge
-    // The stored session is extended once a day. The cookie is not: the
-    // session is only read while rendering, where cookies cannot be set, so a
-    // sign-in lasts 30 days from the moment it happened.
+    // The stored session is extended at most once a day. The cookie is not:
+    // pages read the session while rendering, where cookies cannot be set, so
+    // a sign-in lasts 30 days from the moment it happened. The one exception
+    // is the consent step, a server action, which re-issues the cookie when
+    // it runs more than a day after the sign-in.
     updateAge: 60 * 60 * 24,
   },
   rateLimit: {

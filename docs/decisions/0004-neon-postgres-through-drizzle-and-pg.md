@@ -14,5 +14,5 @@ Neon Postgres, reached through Drizzle with the `pg` (node-postgres) driver on N
 ## Consequences
 
 - Neon's HTTP driver was ruled out because it supports only batched, non-interactive transactions, and Better Auth uses interactive ones; `pg` also runs against any Postgres, so the database can move.
-- The pool connects lazily, so `next build` opens no connection; it has an error listener so a dropped idle connection does not crash the process.
+- The pool connects lazily, so `next build` opens no connection; it has an error listener so a dropped idle connection does not crash the process, and connecting and each query time out after 10 seconds so a database that stops answering becomes an error instead of a request that never finishes.
 - Migrations are not run on deploy. A deploy that needs one must be preceded by a manual `pnpm db:migrate` against production.
