@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import { BookOpen } from "lucide-react"
 
-import { Button } from "@/components/ui/button"
+import { SignInButton } from "@/components/sign-in/sign-in-button"
 import { Card, CardContent } from "@/components/ui/card"
 
 export const metadata: Metadata = {
@@ -30,14 +30,7 @@ export default function JournalPage() {
             Sign up or log in to save your personal reflections and read your
             journal.
           </p>
-          <Button
-            type="button"
-            size="lg"
-            aria-disabled="true"
-            title="Coming soon"
-          >
-            Log in to continue
-          </Button>
+          <SignInButton size="lg">Log in to continue</SignInButton>
         </CardContent>
       </Card>
     </div>

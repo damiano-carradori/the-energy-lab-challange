@@ -1,4 +1,6 @@
-import { GuestBar } from "@/components/guest-bar"
+import { Suspense } from "react"
+
+import { GuestBarGate } from "@/components/guest-bar-gate"
 
 export default function InnerLayout({
   children,
@@ -8,7 +10,9 @@ export default function InnerLayout({
   return (
     <>
       {children}
-      <GuestBar />
+      <Suspense fallback={null}>
+        <GuestBarGate />
+      </Suspense>
     </>
   )
 }

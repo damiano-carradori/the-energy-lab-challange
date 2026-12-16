@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react"
 import { ChevronDown, ChevronUp } from "lucide-react"
 
+import { SignInButton } from "@/components/sign-in/sign-in-button"
 import { Button } from "@/components/ui/button"
 
 // Focus ring that stays visible against the primary-coloured bar.
@@ -64,15 +65,9 @@ export function GuestBar() {
         <p className="min-w-0 flex-1 font-heading text-sm font-semibold sm:text-base">
           Sign up to save your progress
         </p>
-        <Button
-          type="button"
-          variant="secondary"
-          aria-disabled="true"
-          title="Coming soon"
-          className={focusClassName}
-        >
+        <SignInButton variant="secondary" className={focusClassName}>
           Log in
-        </Button>
+        </SignInButton>
         <Button
           ref={toggleRef}
           type="button"
