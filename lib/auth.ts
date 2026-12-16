@@ -36,10 +36,11 @@ export const auth = betterAuth({
     // The stored session is extended at most once a day. The cookie is not:
     // pages read the session while rendering, where cookies cannot be set, so
     // a sign-in lasts 30 days from the moment it happened. The exceptions are
-    // the two requests that can set cookies: the consent step's server action
-    // and a direct call to `/api/auth/get-session`, which the app never makes.
-    // Either re-issues the cookie, but only when the stored session was last
-    // extended more than a day earlier.
+    // the requests that read the session where cookies can be set: the
+    // consent step's server action, and direct calls to Better Auth's
+    // endpoints that read the session (`/get-session`, `/list-accounts` and
+    // the like), which the app never makes. They re-issue the cookie, but
+    // only when the stored session was last extended a day or more earlier.
     updateAge: 60 * 60 * 24,
   },
   rateLimit: {

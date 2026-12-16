@@ -29,8 +29,11 @@ export const getViewer: () => Promise<Viewer> = cache(async () => {
 // `ECONNREFUSED`), else `timeout` for pg's timeout errors, which have no code,
 // else the innermost error name. The error itself is not logged: it carries
 // the failed query and, with it, the session token. Codes and names come from
-// outside this app, so only ones shaped like a code or a class name are
-// printed.
+// outside this app, so each is read once and printed only when it is a string
+// shaped like a SQLSTATE, a Node error code or an error class name.
+const ERROR_CODE = /^(?:[0-9A-Z]{5}|E[A-Z0-9_]{2,31})$/
+const ERROR_NAME = /^(?:[A-Z][A-Za-z]{0,34})?Error$/
+
 function errorCode(error: unknown): string {
   let code: string | undefined
   let name: string | undefined
@@ -39,11 +42,18 @@ function errorCode(error: unknown): string {
     let current = error
     for (let depth = 0; depth < 5 && current instanceof Error; depth++) {
       const { code: ownCode } = current as { code?: unknown }
-      if (typeof ownCode === "string" && /^[A-Z0-9_]{1,32}$/.test(ownCode)) {
+      const ownName: unknown = current.name
+      const message: unknown = current.message
+      if (typeof ownCode === "string" && ERROR_CODE.test(ownCode)) {
         code = ownCode
       }
-      if (/timeout/i.test(current.message)) timedOut = true
-      name = /^[A-Za-z]{1,40}$/.test(current.name) ? current.name : undefined
+      if (typeof message === "string" && /timeout/i.test(message)) {
+        timedOut = true
+      }
+      name =
+        typeof ownName === "string" && ERROR_NAME.test(ownName)
+          ? ownName
+          : undefined
       current = current.cause
     }
   } catch {
