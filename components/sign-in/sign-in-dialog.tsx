@@ -28,7 +28,6 @@ import {
   type SignUpProfileError,
 } from "@/lib/auth/profile"
 import { signInErrorMessage, type SignInError } from "@/lib/auth/sign-in-errors"
-import { challenge } from "@/lib/challenge/content"
 
 export type SignInDialogStep = "email" | "code" | "profile"
 
@@ -50,6 +49,8 @@ type SignInDialogProps = {
   step: SignInDialogStep
   onStepChange: (step: SignInDialogStep) => void
   openerRef: React.RefObject<HTMLElement | null>
+  brand: string
+  privacyUrl: string
 }
 
 export function SignInDialog({
@@ -58,6 +59,8 @@ export function SignInDialog({
   step,
   onStepChange,
   openerRef,
+  brand,
+  privacyUrl,
 }: SignInDialogProps) {
   // Bumped once the dialog has finished closing, so the next open starts
   // from an empty form.
@@ -89,6 +92,8 @@ export function SignInDialog({
           step={step}
           onStepChange={onStepChange}
           onSignedIn={() => onOpenChange(false)}
+          brand={brand}
+          privacyUrl={privacyUrl}
         />
       </DialogContent>
     </Dialog>
@@ -99,9 +104,17 @@ type SignInFlowProps = {
   step: SignInDialogStep
   onStepChange: (step: SignInDialogStep) => void
   onSignedIn: () => void
+  brand: string
+  privacyUrl: string
 }
 
-function SignInFlow({ step, onStepChange, onSignedIn }: SignInFlowProps) {
+function SignInFlow({
+  step,
+  onStepChange,
+  onSignedIn,
+  brand,
+  privacyUrl,
+}: SignInFlowProps) {
   const router = useRouter()
   const [email, setEmail] = useState("")
   const [code, setCode] = useState("")
@@ -437,7 +450,7 @@ function SignInFlow({ step, onStepChange, onSignedIn }: SignInFlowProps) {
                 <span>
                   I have read the{" "}
                   <a
-                    href={challenge.footer.privacyUrl}
+                    href={privacyUrl}
                     target="_blank"
                     rel="noreferrer"
                     className="rounded-sm font-medium underline underline-offset-4 outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
@@ -471,7 +484,7 @@ function SignInFlow({ step, onStepChange, onSignedIn }: SignInFlowProps) {
               htmlFor="sign-in-marketing"
               className="leading-snug font-normal"
             >
-              Send me news and offers from {challenge.brand} by email.
+              Send me news and offers from {brand} by email.
             </Label>
           </div>
           {profileError === "failed" && (

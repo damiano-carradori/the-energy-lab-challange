@@ -50,7 +50,10 @@ export default function RootLayout({
         <ThemeProvider>
           {/* The guest bar is fixed to the bottom on inner routes; pad the
               page end so the footer can scroll clear of it. */}
-          <SignInProvider>
+          <SignInProvider
+            brand={challenge.brand}
+            privacyUrl={challenge.footer.privacyUrl}
+          >
             <div className="flex min-h-svh flex-col has-data-[slot=guest-bar]:pb-24">
               <SiteHeader />
               <main className="flex-1 pt-[70px]">{children}</main>

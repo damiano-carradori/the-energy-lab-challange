@@ -1,0 +1,18 @@
+# 0004 — Neon Postgres through Drizzle and node-postgres
+
+Date: 2026-12-14
+Status: accepted
+
+## Context
+
+Accounts need a database. The site is hosted on Vercel. Better Auth needs a database adapter, and some of its operations run in transactions.
+
+## Decision
+
+Neon Postgres, reached through Drizzle with the `pg` (node-postgres) driver on Neon's pooled connection string ([lib/db/index.ts](../../lib/db/index.ts)). The schema is Better Auth's, generated into [auth-schema.ts](../../lib/db/auth-schema.ts); `drizzle-kit` writes SQL migrations into [drizzle/](../../drizzle/), which are committed and applied by hand with `pnpm db:migrate`. `drizzle-kit` uses `DATABASE_URL_UNPOOLED` when it is set and falls back to `DATABASE_URL`.
+
+## Consequences
+
+- Neon's HTTP driver was ruled out because it supports only batched, non-interactive transactions, and Better Auth uses interactive ones; `pg` also runs against any Postgres, so the database can move.
+- The pool connects lazily, so `next build` opens no connection; it has an error listener so a dropped idle connection does not crash the process.
+- Migrations are not run on deploy. A deploy that needs one must be preceded by a manual `pnpm db:migrate` against production.

@@ -22,7 +22,19 @@ type SignInContextValue = {
 
 const SignInContext = createContext<SignInContextValue | null>(null)
 
-export function SignInProvider({ children }: { children: React.ReactNode }) {
+// `brand` and `privacyUrl` come from a server component, so no client code
+// imports the challenge content (which holds every day's lesson).
+type SignInProviderProps = {
+  children: React.ReactNode
+  brand: string
+  privacyUrl: string
+}
+
+export function SignInProvider({
+  children,
+  brand,
+  privacyUrl,
+}: SignInProviderProps) {
   const [isOpen, setIsOpen] = useState(false)
   const [step, setStep] = useState<SignInDialogStep>("email")
   // The element that opened the dialog, to give focus back to on close.
@@ -53,6 +65,8 @@ export function SignInProvider({ children }: { children: React.ReactNode }) {
         step={step}
         onStepChange={setStep}
         openerRef={openerRef}
+        brand={brand}
+        privacyUrl={privacyUrl}
       />
     </SignInContext.Provider>
   )
