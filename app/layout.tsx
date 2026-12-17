@@ -3,6 +3,7 @@ import { Geist_Mono, Nunito_Sans, Merriweather } from "next/font/google"
 
 import "./globals.css"
 import { SiteFooter } from "@/components/site-footer"
+import { SignInProvider } from "@/components/sign-in/sign-in-provider"
 import { SiteHeader } from "@/components/site-header"
 import { ThemeProvider } from "@/components/theme-provider"
 import { challenge } from "@/lib/challenge/content"
@@ -49,11 +50,16 @@ export default function RootLayout({
         <ThemeProvider>
           {/* The guest bar is fixed to the bottom on inner routes; pad the
               page end so the footer can scroll clear of it. */}
-          <div className="flex min-h-svh flex-col has-data-[slot=guest-bar]:pb-24">
-            <SiteHeader />
-            <main className="flex-1 pt-[70px]">{children}</main>
-            <SiteFooter />
-          </div>
+          <SignInProvider
+            brand={challenge.brand}
+            privacyUrl={challenge.footer.privacyUrl}
+          >
+            <div className="flex min-h-svh flex-col has-data-[slot=guest-bar]:pb-24">
+              <SiteHeader />
+              <main className="flex-1 pt-[70px]">{children}</main>
+              <SiteFooter />
+            </div>
+          </SignInProvider>
         </ThemeProvider>
       </body>
     </html>

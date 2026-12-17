@@ -1,7 +1,9 @@
+import { Suspense } from "react"
 import Link from "next/link"
 import { CircleHelp } from "lucide-react"
 
-import { Button } from "@/components/ui/button"
+import { AccountArea } from "@/components/account-area"
+import { Button, buttonVariants } from "@/components/ui/button"
 import { challenge } from "@/lib/challenge/content"
 
 export function SiteHeader() {
@@ -26,9 +28,20 @@ export function SiteHeader() {
           >
             <CircleHelp />
           </Button>
-          <Button type="button" aria-disabled="true" title="Coming soon">
-            Log in or sign up
-          </Button>
+          <Suspense
+            fallback={
+              // Holds the space of the login button, so the header does not
+              // jump when the account area streams in.
+              <span
+                aria-hidden="true"
+                className={buttonVariants({ className: "invisible" })}
+              >
+                Log in or sign up
+              </span>
+            }
+          >
+            <AccountArea />
+          </Suspense>
         </div>
       </div>
     </header>
