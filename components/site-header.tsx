@@ -3,7 +3,7 @@ import Link from "next/link"
 import { CircleHelp } from "lucide-react"
 
 import { AccountArea } from "@/components/account-area"
-import { Button, buttonVariants } from "@/components/ui/button"
+import { buttonVariants } from "@/components/ui/button"
 import { challenge } from "@/lib/challenge/content"
 
 export function SiteHeader() {
@@ -18,16 +18,14 @@ export function SiteHeader() {
           {challenge.brand}
         </Link>
         <div className="flex shrink-0 items-center gap-1">
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon"
-            aria-label="Help"
-            aria-disabled="true"
-            title="Coming soon"
+          <Link
+            href="/how-it-works"
+            aria-label="How it works"
+            title="How it works"
+            className={buttonVariants({ variant: "ghost", size: "icon" })}
           >
-            <CircleHelp />
-          </Button>
+            <CircleHelp aria-hidden="true" />
+          </Link>
           <Suspense
             fallback={
               // Holds the space of the login button, so the header does not

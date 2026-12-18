@@ -27,6 +27,8 @@ const groups: { title: string; items: Benefit[] }[] = [
 
 type AccountBenefitsProps = {
   className?: string
+  // The level of the two group headings, to fit the place it is shown in.
+  headingLevel?: "h3" | "h4"
 }
 
 /**
@@ -34,7 +36,10 @@ type AccountBenefitsProps = {
  * about the viewer and has no actions, so any page can place it next to its
  * own sign-in button.
  */
-export function AccountBenefits({ className }: AccountBenefitsProps) {
+export function AccountBenefits({
+  className,
+  headingLevel: Heading = "h3",
+}: AccountBenefitsProps) {
   return (
     <div className={cn("flex w-full flex-col gap-5 text-left", className)}>
       <p className="text-muted-foreground">
@@ -43,9 +48,9 @@ export function AccountBenefits({ className }: AccountBenefitsProps) {
       <div className="grid gap-5 sm:grid-cols-2 sm:gap-6">
         {groups.map((group) => (
           <div key={group.title} className="flex flex-col gap-3">
-            <h3 className="font-heading text-base font-semibold">
+            <Heading className="font-heading text-base font-semibold">
               {group.title}
-            </h3>
+            </Heading>
             <ul role="list" className="flex flex-col gap-2">
               {group.items.map((item) => (
                 <li key={item.text} className="flex items-start gap-2">
