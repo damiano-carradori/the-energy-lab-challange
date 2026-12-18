@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { Geist_Mono, Nunito_Sans, Merriweather } from "next/font/google"
+import { Fraunces, Geist_Mono, Hanken_Grotesk } from "next/font/google"
 
 import "./globals.css"
 import { SiteFooter } from "@/components/site-footer"
@@ -9,12 +9,16 @@ import { ThemeProvider } from "@/components/theme-provider"
 import { challenge } from "@/lib/challenge/content"
 import { cn } from "@/lib/utils"
 
-const merriweatherHeading = Merriweather({
+const fraunces = Fraunces({
   subsets: ["latin"],
+  axes: ["opsz"],
   variable: "--font-heading",
 })
 
-const nunitoSans = Nunito_Sans({ subsets: ["latin"], variable: "--font-sans" })
+const hankenGrotesk = Hanken_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-sans",
+})
 
 const fontMono = Geist_Mono({
   subsets: ["latin"],
@@ -42,8 +46,8 @@ export default function RootLayout({
         "scroll-pt-[70px] antialiased has-data-[slot=guest-bar]:scroll-pb-24",
         fontMono.variable,
         "font-sans",
-        nunitoSans.variable,
-        merriweatherHeading.variable
+        hankenGrotesk.variable,
+        fraunces.variable
       )}
     >
       <body>
