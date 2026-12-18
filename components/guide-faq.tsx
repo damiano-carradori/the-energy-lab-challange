@@ -1,3 +1,4 @@
+import { AccountBenefits } from "@/components/account-benefits"
 import {
   Accordion,
   AccordionContent,
@@ -47,6 +48,15 @@ export function GuideFaq({ categories }: GuideFaqProps) {
                   {entry.answer.map((paragraph, i) => (
                     <p key={i}>{paragraph}</p>
                   ))}
+                  {entry.showAccountComparison ? (
+                    // The questions are h3, so the comparison's groups are
+                    // h4. Its own spacing replaces the answer's paragraph
+                    // margin.
+                    <AccountBenefits
+                      headingLevel="h4"
+                      className="text-foreground [&_p]:mb-0!"
+                    />
+                  ) : null}
                 </AccordionContent>
               </AccordionItem>
             ))}

@@ -2,6 +2,7 @@ export type GuideEntry = {
   id: string // slug, unique across the whole guide; the accordion item's value
   question: string
   answer: string[] // paragraphs
+  showAccountComparison?: boolean // the "with / without an account" list, after the paragraphs
 }
 
 export type GuideCategory = {
@@ -9,8 +10,6 @@ export type GuideCategory = {
   title: string
   entries: GuideEntry[]
 }
-
-export type GuideStep = { title: string; text: string }
 
 export type Guide = {
   title: string
@@ -22,8 +21,7 @@ export type Guide = {
 
 // The "How it works" page. Every answer must be true of the site as it is
 // today: a feature that is not built yet gets no entry, and adds its own when
-// it ships. The three steps at the top of the page are not here, because their
-// numbers are computed from the challenge content.
+// it ships.
 export const guide: Guide = {
   title: "How it works",
   subtitle: "Everything you need to know to get the most out of the challenge.",
@@ -90,8 +88,9 @@ export const guide: Guide = {
           question: "Do I need to sign up to take part?",
           answer: [
             "No. Every unlocked lesson is open without an account, video included.",
-            "Signing up is free and recommended. The comparison at the top of this page shows what an account adds.",
           ],
+          // The comparison opens with "Signing up is free and recommended".
+          showAccountComparison: true,
         },
         {
           id: "log-in-with-code",

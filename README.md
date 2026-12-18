@@ -29,14 +29,14 @@ The challenge itself lives in one typed file, `lib/challenge/content.ts`:
 - `thumbnail` (optional): a path to an image under `public/`, e.g. put the file at `public/days/day-1.jpg` and set `thumbnail: "/days/day-1.jpg"`. Without one, the card shows a gradient placeholder.
 - `brand`, `title`, `description` and `footer`: the header wordmark, page title, meta description and footer text and links.
 
-The "How it works" page (`/how-it-works`, opened by the question-mark button in the header) has its own typed file, `lib/challenge/guide.ts`. The page shows the challenge in three steps, the account comparison, and the guide's questions in an accordion, grouped by category:
+The "How it works" page (`/how-it-works`, opened by the question-mark button in the header) has its own typed file, `lib/challenge/guide.ts`. The page is a title, a subtitle and the guide's questions in an accordion, grouped by category:
 
-- `categories`: each has an `id`, a `title` and its `entries`. An entry is an `id`, a `question` and an `answer`, which is a list of plain-text paragraphs.
+- `categories`: each has an `id`, a `title` and its `entries`. An entry is an `id`, a `question` and an `answer`, which is a list of plain-text paragraphs. An entry with `showAccountComparison: true` shows the account comparison after its paragraphs.
 - Every `id` is a lowercase slug and must stay unique across categories and entries together. A category's `id` is also its anchor, e.g. `/how-it-works#your-account`.
 - `supportEmail` (optional): setting it turns on the closing "Still have a question?" line with a `mailto:` link. It is unset until a support address exists.
 - `title`, `subtitle` and `description`: the page heading, the line under it and the meta description.
 
-The three steps are written in `app/how-it-works/page.tsx`, because they take the number of days and the lesson lengths from `content.ts`. Every answer has to be true of the site as it is: a feature that is not built yet has no entry, and adds its own when it ships.
+Every answer has to be true of the site as it is: a feature that is not built yet has no entry, and adds its own when it ships.
 
 ## Accounts
 
@@ -52,11 +52,11 @@ The site knows three kinds of viewer:
 | onboarding | signed in, name and consent step not done | "Finish sign-up"                             | "Finish signing up to save your progress" | "Finish signing up" card               |
 | member     | signed in, consent given                  | account menu (name, email, Journal, Log out) | not shown                                 | empty journal                          |
 
-The "How it works" page has no guest bar. The button under its account comparison follows the viewer too: "Log in or sign up" for a guest, "Finish sign-up" for an unfinished sign-up, and no button for a member.
+The "How it works" page is the same for every viewer and has no guest bar.
 
 An account gates nothing. Every unlocked lesson, video included, is open to every viewer, and a locked day is locked for everyone.
 
-The "with an account / without an account" comparison on the journal page and on the "How it works" page lives in `components/account-benefits.tsx`. It is the only place that wording is written; reuse the component wherever the comparison is needed.
+The "with an account / without an account" comparison on the journal page and in the "Do I need to sign up to take part?" answer of the "How it works" page lives in `components/account-benefits.tsx`. It is the only place that wording is written; reuse the component wherever the comparison is needed.
 
 ## Environment
 
