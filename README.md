@@ -1,6 +1,6 @@
 # The Energy Lab: 7-Day Energy Reset
 
-A small Next.js site for a free 7-day fitness challenge. The home page lists one lesson per day, each day page has a video and a short article, and the journal page shows what an account adds. Days unlock one at a time on a fixed schedule; a locked day shows only its title and description until its unlock time.
+A small Next.js site for a free 7-day fitness challenge. The home page lists one lesson per day, each day page has a video and a short article, the journal page shows what an account adds, and the "How it works" page explains the challenge and answers common questions. Days unlock one at a time on a fixed schedule; a locked day shows only its title and description until its unlock time.
 
 Visitors can create a free account with their email. Registration is optional: every unlocked lesson, video included, is open without an account. Journal entries and saved progress are not built yet, so an account does not change what the lessons show.
 
@@ -12,7 +12,7 @@ More detail lives in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) (how the parts
 pnpm dev          # start the dev server on http://localhost:3000
 pnpm lint         # ESLint
 pnpm typecheck    # TypeScript, no emit
-pnpm test         # Vitest unit tests (content, schedule, video URL and auth logic)
+pnpm test         # Vitest unit tests (content, guide, schedule, video URL and auth logic)
 pnpm build        # production build
 pnpm db:generate  # write a SQL migration from changes to lib/db/schema.ts
 pnpm db:migrate   # apply pending migrations to the database
@@ -20,7 +20,7 @@ pnpm db:migrate   # apply pending migrations to the database
 
 ## Editing the challenge
 
-Everything the site shows lives in one typed file, `lib/challenge/content.ts`:
+The challenge itself lives in one typed file, `lib/challenge/content.ts`:
 
 - `startsAt`: when day 1 unlocks, as an ISO 8601 timestamp with an offset, e.g. `"2026-12-14T06:00:00+01:00"`.
 - `timeZone`: the IANA time zone used to display unlock dates, e.g. `"Europe/Rome"`.
@@ -28,6 +28,15 @@ Everything the site shows lives in one typed file, `lib/challenge/content.ts`:
 - `videoUrl`: a YouTube (`youtube.com/watch?v=…`, `youtu.be/…`, `youtube.com/embed/…`, `youtube.com/live/…`) or Vimeo (`vimeo.com/123`, `vimeo.com/123/hash`) page URL. Anything else shows "This video is not available yet."
 - `thumbnail` (optional): a path to an image under `public/`, e.g. put the file at `public/days/day-1.jpg` and set `thumbnail: "/days/day-1.jpg"`. Without one, the card shows a gradient placeholder.
 - `brand`, `title`, `description` and `footer`: the header wordmark, page title, meta description and footer text and links.
+
+The "How it works" page (`/how-it-works`, opened by the question-mark button in the header) has its own typed file, `lib/challenge/guide.ts`. The page shows the challenge in three steps, the account comparison, and the guide's questions in an accordion, grouped by category:
+
+- `categories`: each has an `id`, a `title` and its `entries`. An entry is an `id`, a `question` and an `answer`, which is a list of plain-text paragraphs.
+- Every `id` is a lowercase slug and must stay unique across categories and entries together. A category's `id` is also its anchor, e.g. `/how-it-works#your-account`.
+- `supportEmail` (optional): setting it turns on the closing "Still have a question?" line with a `mailto:` link. It is unset until a support address exists.
+- `title`, `subtitle` and `description`: the page heading, the line under it and the meta description.
+
+The three steps are written in `app/how-it-works/page.tsx`, because they take the number of days and the lesson lengths from `content.ts`. Every answer has to be true of the site as it is: a feature that is not built yet has no entry, and adds its own when it ships.
 
 ## Accounts
 
@@ -43,9 +52,11 @@ The site knows three kinds of viewer:
 | onboarding | signed in, name and consent step not done | "Finish sign-up"                             | "Finish signing up to save your progress" | "Finish signing up" card               |
 | member     | signed in, consent given                  | account menu (name, email, Journal, Log out) | not shown                                 | empty journal                          |
 
+The "How it works" page has no guest bar. The button under its account comparison follows the viewer too: "Log in or sign up" for a guest, "Finish sign-up" for an unfinished sign-up, and no button for a member.
+
 An account gates nothing. Every unlocked lesson, video included, is open to every viewer, and a locked day is locked for everyone.
 
-The "with an account / without an account" comparison on the journal page lives in `components/account-benefits.tsx`. It is the only place that wording is written; reuse the component wherever the comparison is needed.
+The "with an account / without an account" comparison on the journal page and on the "How it works" page lives in `components/account-benefits.tsx`. It is the only place that wording is written; reuse the component wherever the comparison is needed.
 
 ## Environment
 
