@@ -12,12 +12,12 @@
     --popover: #fbf8f2;
     --popover-foreground: #1c1a17;
     --primary: #c8552a;
-    --primary-foreground: #1c1a17;
+    --primary-foreground: #f5efe4;
     --secondary: #eae2d3;
     --secondary-foreground: #1c1a17;
     --muted: #eae2d3;
     --muted-foreground: #665f54;
-    --accent: #eae2d3;
+    --accent: #ffc24a;
     --accent-foreground: #1c1a17;
     --destructive: oklch(0.577 0.245 27.325);
     --border: #ddd3c1;
